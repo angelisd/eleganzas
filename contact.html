@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak | Eleganza</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #111, #2d1f1f);
+      color: #fff;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+    }
+
+    header h1 { color: #e0b87c; }
+    nav a { margin-left: 20px; text-decoration: none; color: #fff; }
+    nav a:hover { color: #e0b87c; }
+
+    .contact-box {
+      max-width: 700px;
+      margin: 130px auto;
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    h2 { color: #e0b87c; margin-bottom: 20px; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    button {
+      background: #e0b87c;
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #caa068; }
+
+    footer {
+      background: rgba(0,0,0,0.4);
+      margin-top: 40px;
+      padding: 20px;
+      text-align: center;
+      color: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Eleganza Parfum</h1>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="produk.html">Katalog</a>
+    <a href="about.html">Tentang Kami</a>
+    <a href="contact.html">Kontak</a>
+  </nav>
+</header>
+
+<div class="contact-box">
+  <h2>Hubungi Kami</h2>
+  <p>Silakan tinggalkan pesanmu, kami akan membalas secepatnya.</p>
+
+  <form>
+    <input type="text" placeholder="Nama Anda" required>
+    <input type="email" placeholder="Email Anda" required>
+    <textarea placeholder="Pesan Anda" rows="5"></textarea>
+    <button type="submit">Kirim</button>
+  </form>
+</div>
+
+<footer>
+  <p>© 2025 Eleganza Parfum | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Parfum | Eleganza</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #111, #2d1f1f);
+      color: #fff;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { color: #e0b87c; font-size: 26px; }
+    nav a { margin-left: 24px; color: #fff; text-decoration: none; }
+    nav a:hover { color: #e0b87c; }
+
+    h2 {
+      text-align: center;
+      margin-top: 130px;
+      margin-bottom: 20px;
+      color: #e0b87c;
+      font-size: 32px;
+    }
+
+    .container {
+      width: 90%;
+      margin: 20px auto 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .product {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .product:hover { transform: translateY(-5px); }
+
+    .product img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .btn {
+      background: #e0b87c;
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 6px;
+      display: inline-block;
+      text-decoration: none;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .btn:hover { background: #caa068; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.4);
+      color: #ccc;
+      margin-top: 40px;
+    }
+
+    /* --- POPUP CHECKOUT --- */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .popup {
+      background: #fff;
+      width: 380px;
+      padding: 25px;
+      border-radius: 12px;
+      color: #000;
+      animation: fadeIn .3s ease;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .popup h2 {
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .popup label {
+      font-weight: bold;
+      margin-top: 12px;
+      display: block;
+    }
+
+    .popup input, .popup textarea, .popup select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #e0b87c;
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 18px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .checkout-btn:hover {
+      background: #caa068;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>Eleganza Parfum</h1>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="produk.html">Katalog</a>
+    <a href="about.html">Tentang Kami</a>
+    <a href="contact.html">Kontak</a>
+  </nav>
+</header>
+
+<h2>Koleksi Parfum Eleganza</h2>
+
+<div class="container">
+
+  <div class="product">
+    <img src="https://fragrancehouse.co.uk/wp-content/uploads/2020/09/Yves-Saint-Laurent-Libre-Eau-De-Parfum-Intense-Image.jpg">
+    <h3>Gold Essence</h3>
+    <p>Aroma floral lembut berpadu vanilla hangat.</p>
+    <a href="#" class="btn beli-btn">Beli Sekarang</a>
+  </div>
+
+  <div class="product">
+    <img src="https://fimgs.net/mdimg/secundar/fit.125351.jpg">
+    <h3>Noir Luxe</h3>
+    <p>Wangi misterius elegan dengan sentuhan amber.</p>
+    <a href="#" class="btn beli-btn">Beli Sekarang</a>
+  </div>
+
+  <div class="product">
+    <img src="https://cdn.idntimes.com/content-images/community/2024/10/atl-img-1-1092c1dc06362b537b259af3ecea9fff-3ff1f8f33f82f506a3f93caa7ea0ef77.jpg">
+    <h3>Ocean Mist</h3>
+    <p>Kesegaran laut yang menenangkan dan tahan lama.</p>
+    <a href="#" class="btn beli-btn">Beli Sekarang</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 Eleganza Parfum | All Rights Reserved</p>
+</footer>
+
+
+<!-- === POPUP CHECKOUT === -->
+<div id="checkoutPopup" class="popup-overlay">
+  <div class="popup">
+    <span class="close-btn">&times;</span>
+
+    <h2>Checkout</h2>
+
+    <form id="checkoutForm">
+      <label>Nama Lengkap</label>
+      <input type="text" required>
+
+      <label>Email</label>
+      <input type="email" required>
+
+      <label>Alamat Lengkap</label>
+      <textarea required></textarea>
+
+      <label>Metode Pembayaran</label>
+      <select required>
+        <option>Transfer Bank</option>
+        <option>QRIS</option>
+        <option>COD (Bayar di Tempat)</option>
+      </select>
+
+      <button class="checkout-btn" type="submit">Konfirmasi Pesanan</button>
+    </form>
+  </div>
+</div>
+
+
+<script>
+  // Buka popup ketika tombol beli diklik
+  document.querySelectorAll(".beli-btn").forEach(button => {
+    button.addEventListener("click", function(e) {
+      e.preventDefault();
+      document.getElementById("checkoutPopup").style.display = "flex";
+    });
+  });
+
+  // Tutup popup
+  document.querySelector(".close-btn").addEventListener("click", function() {
+    document.getElementById("checkoutPopup").style.display = "none";
+  });
+
+  // Submit → pindah ke halaman success
+  document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    window.location.href = "success.html";
+  });
+</script>
+
+</body>
+</html>

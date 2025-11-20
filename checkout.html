@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout Eleganza</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    /* Tombol Checkout */
+    .checkout-btn {
+      margin-top: 50px;
+      padding: 12px 25px;
+      background: gold;
+      color: black;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* POPUP */
+    .popup-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .popup-box {
+      background: #222;
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 420px;
+      text-align: left;
+      box-shadow: 0 0 20px rgba(255,215,0,0.2);
+      position: relative;
+    }
+
+    .popup-box h2 {
+      color: gold;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 5px;
+      background: #333;
+      color: white;
+    }
+
+    .submit-btn {
+      background: gold;
+      color: black;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 20px;
+      position: absolute;
+      right: 20px;
+      top: 15px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Checkout Eleganza</h1>
+  <button class="checkout-btn" onclick="openPopup()">Checkout Sekarang</button>
+
+  <!-- POPUP -->
+  <div class="popup-bg" id="popupBg">
+    <div class="popup-box">
+      <button class="close-btn" onclick="closePopup()">×</button>
+      <h2>Form Checkout</h2>
+
+      <label>Nama Lengkap</label>
+      <input type="text" placeholder="Masukkan nama Anda" />
+
+      <label>Alamat Lengkap</label>
+      <textarea rows="3" placeholder="Masukkan alamat lengkap Anda"></textarea>
+
+      <label>Metode Pembayaran</label>
+      <select>
+        <option>Pilih Metode</option>
+        <option>Transfer Bank</option>
+        <option>QRIS</option>
+        <option>COD (Bayar di Tempat)</option>
+        <option>Debit / Kredit</option>
+      </select>
+
+      <button class="submit-btn">Konfirmasi Pemesanan</button>
+    </div>
+  </div>
+
+  <script>
+    function openPopup() {
+      document.getElementById('popupBg').style.display = 'flex';
+    }
+
+    function closePopup() {
+      document.getElementById('popupBg').style.display = 'none';
+    }
+
+    // Tombol submit redirect sesuai metode pembayaran
+    document.querySelector('.submit-btn').addEventListener('click', function() {
+      const paymentSelect = document.querySelector('select');
+      const paymentMethod = paymentSelect.value;
+
+      if (paymentMethod === "COD (Bayar di Tempat)") {
+        window.location.href = "success-cod.html";
+      } else if (
+        paymentMethod === "Transfer Bank" ||
+        paymentMethod === "QRIS" ||
+        paymentMethod === "Debit / Kredit"
+      ) {
+        window.location.href = "success-paid.html";
+      } else {
+        alert("Silakan pilih metode pembayaran!");
+      }
+    });
+  </script>
+</body>
+</html>

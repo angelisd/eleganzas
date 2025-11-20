@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran Berhasil | Eleganza</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #111, #2d1f1f);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.08);
+      padding: 40px 50px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      max-width: 450px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .checkmark {
+      font-size: 80px;
+      color: #e0b87c;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #e0b87c;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    p {
+      color: #ddd;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+
+    .btn {
+      display: block;
+      background: #e0b87c;
+      color: #000;
+      padding: 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: 0.2s;
+    }
+    .btn:hover { background: #caa068; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <div class="checkmark">✔</div>
+  <h2>Pembayaran Berhasil!</h2>
+  <p>Terima kasih telah berbelanja di <strong>Eleganza Parfum</strong>.</p>
+  <p>Pesanan kamu sedang diproses dan segera dikirim.</p>
+  <p>Kamu juga akan menerima email konfirmasi melalui Gmail.</p>
+
+  <a href="produk.html" class="btn">Kembali ke Katalog</a>
+</div>
+
+</body>
+</html>
